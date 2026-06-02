@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+[x-cloak] {
+    display: none !important;
+}
+
+@keyframes aurora-drift {
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: translate(6%, -4%) scale(1.06);
+        opacity: 0.92;
+    }
+}
+
+.landing-aurora,
+.auth-aurora {
+    animation: aurora-drift 22s ease-in-out infinite;
+}
+
+/* ——— SAFI split landing (replaces legacy hero / particles) ——— */
+.safi-landing-body {
+    background-color: #020617;
+}
+
+.safi-landing-bg {
+    background: linear-gradient(125deg, #020617 0%, #0f172a 30%, #1e1b4b 55%, #0c4a6e 100%);
+    background-size: 280% 280%;
+    animation: safi-bg-flow 22s ease-in-out infinite;
+}
+
+@keyframes safi-bg-flow {
+    0%,
+    100% {
+        background-position: 0% 40%;
+    }
+    50% {
+        background-position: 100% 60%;
+    }
+}
+
+.safi-blob-a {
+    top: -12%;
+    left: -18%;
+    background: radial-gradient(circle at 30% 30%, rgba(34, 211, 238, 0.55), transparent 68%);
+}
+
+.safi-blob-b {
+    bottom: -8%;
+    right: -22%;
+    background: radial-gradient(circle at 40% 40%, rgba(59, 130, 246, 0.5), transparent 65%);
+}
+
+.safi-blob-c {
+    top: 38%;
+    right: -8%;
+    background: radial-gradient(circle, rgba(129, 140, 248, 0.35), transparent 70%);
+}
+
+.safi-float-nav.is-scrolled {
+    border-color: rgba(148, 163, 184, 0.18);
+    background: rgba(2, 6, 23, 0.82);
+    box-shadow:
+        0 20px 50px -20px rgba(0, 0, 0, 0.65),
+        0 0 0 1px rgba(34, 211, 238, 0.08);
+}
+
+.safi-nav-link {
+    position: relative;
+    padding-bottom: 2px;
+    transition: color 0.25s ease;
+}
+
+.safi-nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    height: 2px;
+    width: 0;
+    border-radius: 2px;
+    background: linear-gradient(90deg, rgb(34, 211, 238), rgb(59, 130, 246));
+    transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.safi-nav-link:hover {
+    color: rgb(165, 243, 252);
+}
+
+.safi-nav-link:hover::after {
+    width: 100%;
+}
+
+[data-safi-rotate] {
+    transform-origin: 160px 160px;
+    animation: safi-globe-rotate 96s linear infinite;
+}
+
+@keyframes safi-globe-rotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.safi-route-dash {
+    stroke-dashoffset: 0;
+    animation: safi-dash-flow 14s linear infinite;
+}
+
+@keyframes safi-dash-flow {
+    to {
+        stroke-dashoffset: -120;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .safi-landing-bg,
+    [data-safi-rotate],
+    .safi-route-dash {
+        animation: none !important;
+    }
+}
+
+.safi-logo-svg {
+    animation: safi-float 4.5s ease-in-out infinite;
+}
+
+@keyframes safi-float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-4px);
+    }
+}
